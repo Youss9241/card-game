@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://lag3or1voyvp"]
+
+[ext_resource type="Texture2D" uid="uid://cwgtl0s1rkfcl" path="res://Assets/CardSlot.png" id="1_5tl20"]
+[ext_resource type="Script" uid="uid://b2fa7edhpbioa" path="res://Scripts/CardSlot.gd" id="1_mt86f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt86f"]
+size = Vector2(179, 266)
+
+[node name="CardSlot" type="Node2D"]
+light_mask = 2
+visibility_layer = 2
+z_index = -2
+script = ExtResource("1_mt86f")
+
+[node name="CardSlotImage" type="Sprite2D" parent="."]
+light_mask = 4
+visibility_layer = 4
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_5tl20")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_mt86f")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(0.4552769, 0.494587, 0.50827765, 1)
+z_index = -3
+offset_left = -76.0
+offset_top = -117.0
+offset_right = 76.0
+offset_bottom = 113.0

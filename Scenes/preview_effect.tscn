@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://byiq0x5eh7lxq"]
+
+[ext_resource type="Script" uid="uid://b0sro2fyfhgot" path="res://Scenes/preview_effect.gd" id="1_cfm8a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cfm8a"]
+bg_color = Color(0.2, 0.4, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.5019608)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cfm8a"]
+
+[node name="PreviewEffect" type="Node2D"]
+script = ExtResource("1_cfm8a")
+
+[node name="text" type="RichTextLabel" parent="."]
+z_index = 3
+offset_left = 323.0
+offset_top = 131.0
+offset_right = 442.0
+offset_bottom = 171.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 315.0
+offset_top = 129.0
+offset_right = 448.0
+offset_bottom = 169.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cfm8a")
+
+[node name="Panel2" type="Panel" parent="."]
+modulate = Color(0.66656864, 0.6665687, 0.66656864, 1)
+material = SubResource("CanvasItemMaterial_cfm8a")
+offset_left = 315.0
+offset_top = 133.0
+offset_right = 446.0
+offset_bottom = 168.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cfm8a")

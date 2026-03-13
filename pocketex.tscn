@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmb7s4vactufj"]
+
+[ext_resource type="Texture2D" uid="uid://cwgtl0s1rkfcl" path="res://Assets/CardSlot.png" id="2_di668"]
+
+[sub_resource type="GDScript" id="GDScript_7ky8u"]
+
+[node name="pocketex" type="Node2D"]
+script = SubResource("GDScript_7ky8u")
+
+[node name="image" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(1595, 229)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_di668")
+
+[node name="ex pocket" type="RichTextLabel" parent="."]
+modulate = Color(0, 0, 0, 1)
+offset_left = 1557.0
+offset_top = 207.0
+offset_right = 1667.0
+offset_bottom = 247.0
+text = "ex pocket
+"

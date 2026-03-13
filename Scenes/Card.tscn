@@ -1,0 +1,346 @@
+[gd_scene load_steps=10 format=3 uid="uid://1872hpqb56j3"]
+
+[ext_resource type="Script" uid="uid://l8bc7igbss2o" path="res://Scripts/Card.gd" id="1_hael8"]
+[ext_resource type="Texture2D" uid="uid://bewkjnf5yqt3c" path="res://Assets/Deck.png" id="2_h8wm0"]
+[ext_resource type="Texture2D" uid="uid://vcnv24cwnb0s" path="res://Card/Ryu.png" id="2_hael8"]
+[ext_resource type="Script" uid="uid://0pql1ni0pqah" path="res://Scripts/ray_cast_2d.gd" id="4_3m7nw"]
+[ext_resource type="Texture2D" uid="uid://dibp5tbg4py07" path="res://CardImage/Destruction mutuelle.png" id="5_kphy1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hael8"]
+size = Vector2(108, 153)
+
+[sub_resource type="Animation" id="Animation_kphy1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Health:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardBackImage:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.9722222, 0.9528302)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CardBackImage:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CardImage:z_index")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-1]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CardImage:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CardBackImage:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CardImage:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Health:theme_override_colors/default_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3m7nw"]
+resource_name = "card_flip"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20172349),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Health:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.20172349),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0.99116415, 0.99116427, 0.99116415, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardBackImage:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19968587),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.9722222, 0.9528302), Vector2(0.1, 0.953), Vector2(0.972, 0.953)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CardBackImage:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099842936),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, -1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CardImage:z_index")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099842936),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CardImage:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099842936, 0.19764827),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.1, 0.8), Vector2(0.8, 0.8)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CardBackImage:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CardImage:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Health:theme_override_colors/default_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wejov"]
+_data = {
+&"RESET": SubResource("Animation_kphy1"),
+&"card_flip": SubResource("Animation_3m7nw")
+}
+
+[node name="Card" type="Node2D"]
+position = Vector2(150, 890)
+script = ExtResource("1_hael8")
+
+[node name="CardBackImage" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-2.5, -6.25)
+scale = Vector2(0.9722222, 0.9528302)
+texture = ExtResource("2_h8wm0")
+
+[node name="CardImage" type="Sprite2D" parent="."]
+z_index = -1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_hael8")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, -4.5)
+shape = SubResource("RectangleShape2D_hael8")
+
+[node name="Attack" type="RichTextLabel" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 58.0
+offset_top = 13.0
+offset_right = 78.0
+offset_bottom = 53.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+text = "0"
+
+[node name="Health" type="RichTextLabel" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 58.0
+offset_top = 49.0
+offset_right = 98.0
+offset_bottom = 89.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+text = "0"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wejov")
+}
+
+[node name="Laser" type="RayCast2D" parent="."]
+visible = false
+enabled = false
+target_position = Vector2(1000, 2)
+script = ExtResource("4_3m7nw")
+
+[node name="Line2D" type="Line2D" parent="Laser"]
+z_index = -1
+position = Vector2(77, -70)
+scale = Vector2(3.215625, 1)
+points = PackedVector2Array(0, 0, 300, 0)
+default_color = Color(0, 0.41960785, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LaserParticles" type="CPUParticles2D" parent="Laser"]
+visible = false
+modulate = Color(0.23137255, 1, 1, 1)
+z_index = 1
+position = Vector2(1, 1)
+scale = Vector2(5, 5)
+direction = Vector2(1, 1)
+spread = 50.94
+gravity = Vector2(700, -50)
+angular_velocity_max = 366.79
+
+[node name="Cost" type="RichTextLabel" parent="."]
+offset_left = -69.0
+offset_top = -107.0
+offset_right = -29.0
+offset_bottom = -67.0
+mouse_filter = 2
+text = "0"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+modulate = Color(0.48570347, 0.48570353, 0.48570347, 1)
+offset_left = -125.0
+offset_top = -190.0
+offset_right = 134.0
+offset_bottom = -117.0
+mouse_filter = 2
+
+[node name="Description" type="RichTextLabel" parent="."]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+offset_left = -123.0
+offset_top = -187.0
+offset_right = 131.0
+offset_bottom = -118.0
+mouse_filter = 2
+
+[node name="SpellImage" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-2.9999847, -21.499989)
+scale = Vector2(0.20449997, 0.12324652)
+texture = ExtResource("5_kphy1")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
