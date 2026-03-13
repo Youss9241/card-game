@@ -63,7 +63,8 @@ func _ready() -> void:
 	var base_data = ultime_database_reference.CARDS[nom_ultime]
 	var ultime_dict = base_data.duplicate(true)
 	ultime_dict["name"] = nom_ultime
-
+	ultime_dict["location"] = "deck"
+	ultime_dict["owner"] = own
 	# On l'insère en position 0
 	player_deck.insert(0, ultime_dict)
 		
@@ -106,6 +107,7 @@ func remplir_deck(nombre_de_cartes, force_card_name = ""):
 		var card_dict = base_data.duplicate(true)
 		card_dict["name"] = nom_carte
 		card_dict["location"] = "deck"
+		card_dict["owner"] = own
 		player_deck.append(card_dict)
 
 	# --- ATTENTION ---

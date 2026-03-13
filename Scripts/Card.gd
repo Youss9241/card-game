@@ -863,18 +863,20 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 			"damage":
 				amount += deck.get_bonus_only(carddata,"attack")
 				if cap.get("split", false):
+					
 					var count := targets.size()
-					var damages := []
-					for i in range(count): damages.append(0)
-					for i in range(amount): damages[i % count] += 1
-					for i in range(count):
-						if damages[i] > 0:
-							var target_c = targets[i]
-							# Si c'est un Héros, il n'a pas de 'cardname'
-							if target_c.has_method("appliquer_degat") and not ("cardname" in target_c):
-								target_c.appliquer_degat(damages[i])
-							else:
-								appliquer_degat(target_c, damages[i], 1, self, effect_params)
+					if count > 0:
+						var damages := []
+						for i in range(count): damages.append(0)
+						for i in range(amount): damages[i % count] += 1
+						for i in range(count):
+							if damages[i] > 0:
+								var target_c = targets[i]
+								# Si c'est un Héros, il n'a pas de 'cardname'
+								if target_c.has_method("appliquer_degat") and not ("cardname" in target_c):
+									target_c.appliquer_degat(damages[i])
+								else:
+									appliquer_degat(target_c, damages[i], 1, self, effect_params)
 				else:
 					for c in targets:
 						# Si c'est un Héros
