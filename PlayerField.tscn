@@ -85,6 +85,7 @@ position = Vector2(640, 488)
 [node name="BattleTimer" type="Timer" parent="."]
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
+z_index = 2
 offset_left = 668.0
 offset_top = 990.0
 offset_right = 1468.0

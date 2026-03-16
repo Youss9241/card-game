@@ -1,6 +1,8 @@
 extends Node2D
 
-
+var combat = 0
+var initialgame = 1
+var wait_onesecond = 0
 
 var battle_timer
 var allies_cards_on_battefield = []
@@ -52,6 +54,7 @@ var boost_ennemie_Spell = [0,0]
 var  sacrified_hp= [0,0]
 
 var ascended = [0,0]
+var level_up = [0,0]
 
 
 
@@ -69,50 +72,60 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 
-	
-	#var liste_hazard1 =	 random_list(allies_cards_on_battefield.size())
-	#var liste_hazard2 = random_list(opponent_cards_on_battefield.size())
-	#var player_id = multiplayer.get_unique_id
-	#apply_random(player_id,liste_hazard1,liste_hazard2)
-	#rpc("apply_random", player_id, liste_hazard1, liste_hazard2)
-	
-	$PlayerHero/TombeAllie.text = str(tombe_allie.size())
-	
-	
-	if second_spell>0:
-		$SpellMap.visible = true
-		$"../SecondGame".visible = false
-		$"../SecondSpell".text = str(int(second_spell))
-		$"../SecondSpell".visible = true
-		second_spell -= delta
+	if combat==1:
 		
-		if second_spell<=0:
-			# Récupère le dernier élément
+		
+		if initialgame==1:
+			$"../Deck".draw_initial_hand()
+			initialgame -=1
+		
+		# claude ou mette ca pour chaque fois remettre ma main pleine ca crash
+		#if $"../PlayerHand".MAX_HAND_SIZE >   $"../PlayerHand".player_hand.size() and wait_onesecond==1:
+			#$"../Deck".deck_clicked()
+		#var liste_hazard1 =	 random_list(allies_cards_on_battefield.size())
+		#var liste_hazard2 = random_list(opponent_cards_on_battefield.size())
+		#var player_id = multiplayer.get_unique_id
+		#apply_random(player_id,liste_hazard1,liste_hazard2)
+		#rpc("apply_random", player_id, liste_hazard1, liste_hazard2)
+		
+		$PlayerHero/TombeAllie.text = str(tombe_allie.size())
+		
+		
+		if second_spell>0:
+			$SpellMap.visible = true
+			$"../SecondGame".visible = false
+			$"../SecondSpell".text = str(int(second_spell))
+			$"../SecondSpell".visible = true
+			second_spell -= delta
 			
-			var last_card = spell_lancer[-1]
-			last_card.clear_all_targets_preview(last_card.preview)
-# Active la carte si besoi
-			last_card.activate_card()
+			if second_spell<=0:
+				# Récupère le dernier élément
+				
+				var last_card = spell_lancer[-1]
+				last_card.clear_all_targets_preview(last_card.preview)
+	# Active la carte si besoi
+				last_card.activate_card()
 
-# Supprime le Node de la scène
-			last_card.queue_free()
+	# Supprime le Node de la scène
+				last_card.queue_free()
 
-# Supprime la référence du tableau
-			spell_lancer.pop_back()
+	# Supprime la référence du tableau
+				spell_lancer.pop_back()
 
-			if spell_lancer.size()==0:
-				game_part = "fight"
-				$"../SecondSpell".visible = false
-			else:
-				second_spell = 5
-				spell_lancer[-1].show_last_preview()
-	else:
-		$SpellMap.visible = false
-		for card in all_cards_on_field_combined:
-			card.clear_preview()
-		$"../SecondGame".text = str(int(second_game))
-		$"../SecondGame".visible = true
-		second_game -= delta
+				if spell_lancer.size()==0:
+					game_part = "fight"
+					$"../SecondSpell".visible = false
+				else:
+					second_spell = 5
+					spell_lancer[-1].show_last_preview()
+		else:
+			$SpellMap.visible = false
+			for card in all_cards_on_field_combined:
+				card.clear_preview()
+			$"../SecondGame".text = str(int(second_game))
+			$"../SecondGame".visible = true
+			second_game -= delta
+		#wait_onesecond = 1
 	
 func shuffle_slot_allie(code:int):
 	

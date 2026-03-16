@@ -57,7 +57,11 @@ func update_ultimate_positions(speed):
 		var new_position = Vector2(x, y)
 		
 		var card = ultimate_hand[i]
-		card.scale = Vector2(0.4, 0.4)
+	
+	
+		card.get_node("AnimationPlayer").play("card_flip")
+		card.scale = Vector2(0.7, 0.7)
+		card.get_node("CardImage").visible = true
 		card.starting_position = new_position
 		animate_card_to_position(card, new_position, speed)
 

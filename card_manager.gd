@@ -20,6 +20,7 @@ func _process(delta: float) -> void:
 
 	
 func QuandSurvoler(card):
+	
 	if !estEntrainSurvoler:
 		estEntrainSurvoler = true
 		highlight(card, true)
@@ -44,12 +45,21 @@ func NonSurvoler(card):
 
 
 func highlight(card,survoler):
-	if survoler:
-		card.scale = Vector2(1.05,1.05)
-		card.z_index = 2
+	
+	if card.rarety != "Ultime":
+		if survoler:
+			card.scale = Vector2(1.05,1.05)
+			card.z_index = 2
+		else:
+			card.scale = Vector2(1,1)
+			card.z_index = 1	
 	else:
-		card.scale = Vector2(1,1)
-		card.z_index = 1	
+		if survoler:
+			card.scale =  Vector2(0.8, 0.8)
+			card.z_index = 2
+		else:
+			card.scale = Vector2(0.7, 0.7)
+			card.z_index = 1	
 
 func raycast_check_for_card():
 	

@@ -28,7 +28,52 @@ var extra_card_database_reference
 var all_extra_cards_database_list = []
 
 var own
+var combat_started = 0
+func generate_color_deck(colors:Array, ultime_color:String):
 
+	var filtered_cards = []
+
+	# Filtrer cartes par couleur
+	for card in all_cards_database_list:
+		if card["color"] in colors:
+			filtered_cards.append(card)
+
+	# Génération du deck
+	while player_deck.size() < 29:
+
+		var card = filtered_cards[randi() % filtered_cards.size()]
+
+		var max_copy = 3
+		if card["rarety"] == "Legendary":
+			max_copy = 1
+
+		var count = 0
+		for c in player_deck:
+			if c["name"] == card["name"]:
+				count += 1
+
+		if count < max_copy:
+			var new_card = card.duplicate(true)
+			new_card["location"] = "deck"
+			new_card["owner"] = own
+			player_deck.append(new_card)
+
+	# Ajouter Ultime
+	for ult_name in ultime_database_reference.CARDS:
+
+		var ult = ultime_database_reference.CARDS[ult_name]
+
+		if ult["color"] == ultime_color:
+
+			var ultime_dict = ult.duplicate(true)
+			ultime_dict["name"] = ult_name
+			ultime_dict["location"] = "deck"
+			ultime_dict["owner"] = own
+
+			player_deck.insert(0, ultime_dict)
+			break
+
+	$RichTextLabel.text = str(player_deck.size())
 
 func _ready() -> void:
 	card_database_reference = preload("res://Scripts/CardDataBase.gd")
@@ -55,20 +100,22 @@ func _ready() -> void:
 
 	randomize()
 
-	remplir_deck(30,"Dame")
-	var noms_ultimes = ultime_database_reference.CARDS.keys()
-	var random_index = randi() % noms_ultimes.size()
-	var nom_ultime = noms_ultimes[random_index]
-
-	var base_data = ultime_database_reference.CARDS[nom_ultime]
-	var ultime_dict = base_data.duplicate(true)
-	ultime_dict["name"] = nom_ultime
-	ultime_dict["location"] = "deck"
-	ultime_dict["owner"] = own
-	# On l'insère en position 0
-	player_deck.insert(0, ultime_dict)
+	#remplir_deck(30,"Fleurs cauchemardesques")
+	#var noms_ultimes = ultime_database_reference.CARDS.keys()
+	#var random_index = randi() % noms_ultimes.size()
+	#var nom_ultime = noms_ultimes[random_index]
+#
+	#var base_data = ultime_database_reference.CARDS[nom_ultime]
+	#var ultime_dict = base_data.duplicate(true)
+	#ultime_dict["name"] = nom_ultime
+	#ultime_dict["location"] = "deck"
+	#ultime_dict["owner"] = own
+	## On l'insère en position 0
+	#player_deck.insert(0, ultime_dict)
+	# 🔴🟢 Deck rouge/vert
+	generate_color_deck(["Red","Green"], "Red")
 		
-	draw_initial_hand()
+	
 	
 # =====================================================
 # 🔥 GENERATION DU DECK (30 cartes dictionnaires)
@@ -154,7 +201,7 @@ func draw_initial_hand():
 		
 	
 	rpc("send_deck", player_id, player_deck, ratio_stat, card_id_stat, random_all_card,slot_random_id)
-	for i in range(3):
+	for i in range(6):
 		var card_data = player_deck[0]
 		var card_id = randi() % 1000000
 		var r = randf() 
@@ -382,6 +429,9 @@ func create_card_instance(card_data: Dictionary,id,Card_going) -> Node:
 	elif Card_going == 2:
 		$"../PlayerHand".add_card_to_ex_pocket(new_card, CARD_DRAWN_SPEED)
 	elif Card_going == 3:
+		if card_data.has("Hero"):
+			var hero_name = card_data["Hero"]
+			hero.change_hero(hero_name)
 		$"../PlayerHand".add_card_to_ultimate(new_card, CARD_DRAWN_SPEED)
 	new_card.add_to_group("cards")
 	return new_card
@@ -607,8 +657,7 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 					text += " deux unités"
 				3:
 					text += " trois unités"
-		"transform_into":
-			text = "Transforme"	
+		
 		"send_to_ex_pocket":
 			if cap.get("same_target_cast", false):
 				if cap.get("target",1) > 1:
@@ -620,7 +669,8 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 		"return_back":
 			text = "Renvoie dans la poche EX"
 		"turn_into":
-			text = "Transforme"
+			var new_name = cap.get("amount", "")
+			text += "Se transforme en %s" % new_name if new_name != "" else "Se transforme"
 		"sacrifice_hp":
 			var amount = cap.get("amount", 0)
 			text = "Sacrifie %s PV" % amount_to_text(amount)
@@ -641,7 +691,7 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 	# -------------------------
 	# CIBLE + ÉQUIPE
 	# -------------------------
-	if (cap.has("target") or cap.has("target_team") or cap.has("target_hero")) and not cap.get("ignore_target_text", false):
+	if (cap.has("target") or cap.has("target_team") or cap.has("target_hero")) or cap.has("target_zone") and not cap.get("ignore_target_text", false):
 		var same_target_cast = cap.get("same_target_cast", false)
 		var team_value: int = cap.get("target_team", 0)
 		var target_value: int = cap.get("target", 0)
@@ -736,10 +786,7 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 		if source_key == "cimetiere_allie":
 			
 			zone_text = " cimetière"
-
-			# texte pour la/les tribus
-			if tribes.size() > 0:
-				tribe_text = " " + ", ".join(tribes)
+			
 
 			text += ", pour chaque unité%s%s (%d actuellement)" % [tribe_text, zone_text, value]
 
@@ -767,6 +814,18 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 				text += " (X = PV sacrifiés : %d)" % battle_manager.sacrified_hp[0]
 		elif source_key=="boost_allie_Spell":
 				text += " (X = boost Action effect: %d)" % battle_manager.boost_allie_Spell[0]
+		elif source_key=="level_up":
+				text += " (X = Level-up effectués: %d)" % battle_manager.level_up[0]
+	if cap.has("modifiers"):
+		for mod in cap["modifiers"]:
+			var op = mod.get("op", "")
+			var val = mod.get("value", 0)
+			match op:
+				"multiply": text += " ×%d" % val
+				"divide": text += " ÷%d" % val
+				"add": text += " +%d" % val
+				"subtract": text += " -%d" % val
+	# MOT_LIEN
 	# MOT_LIEN
 	if cap.has("condition"):
 		var cond = cap["condition"]
@@ -776,6 +835,56 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 			var stat = cond.get("stat", "attack")
 			var op = cond.get("operator", "<=")
 			var value = cond.get("value", 0)
+			
+			# ✅ CALCULER X POUR L'AFFICHAGE
+			var display_value = value
+			var x_explanation = ""
+			
+			if typeof(value) == TYPE_STRING and "X" in str(value):
+				var source_key = cond.get("source", "")
+				var calculated_x = 0
+				
+				match source_key:
+					"boost_allie_Spell":
+						calculated_x = battle_manager.boost_allie_Spell[0]
+						x_explanation = " (où X = bonus Actions : %d" % calculated_x
+					"hero_hp":
+						calculated_x = hero.hp
+						x_explanation = " (où X = PV héros : %d" % calculated_x
+					"allied_actions":
+						calculated_x = battle_manager.action_used[0]
+						x_explanation = " (où X = actions jouées : %d" % calculated_x
+					"level_up":
+						calculated_x = battle_manager.level_up[0]
+						x_explanation = " (où X = niveaux : %d" % calculated_x
+					"cimetiere_allie":
+						calculated_x = battle_manager.tombe_allie.size()
+						x_explanation = " (où X = unités au cimetière : %d" % calculated_x
+					_:
+						calculated_x = 0
+						x_explanation = " (où X = 0"
+				
+				# Appliquer modifiers
+				if cond.has("modifiers"):
+					for mod in cond["modifiers"]:
+						var mod_op = mod.get("op", "")
+						var mod_val = mod.get("value", 0)
+						match mod_op:
+							"add": 
+								calculated_x += mod_val
+								x_explanation += " +%d" % mod_val
+							"subtract": 
+								calculated_x -= mod_val
+								x_explanation += " -%d" % mod_val
+							"multiply": 
+								calculated_x *= mod_val
+								x_explanation += " ×%d" % mod_val
+							"divide": 
+								calculated_x = int(calculated_x / mod_val)
+								x_explanation += " ÷%d" % mod_val
+				
+				x_explanation += " = %d)" % calculated_x
+				display_value = "X"
 
 			var stat_text = ""
 			match stat:
@@ -785,11 +894,11 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 				_: stat_text = stat
 
 			match op:
-				"<=": text += " ayant %d %s ou moins" % [value, stat_text]
-				"<":  text += " ayant moins de %d %s" % [value, stat_text]
-				">=": text += " ayant %d %s ou plus" % [value, stat_text]
-				">":  text += " ayant plus de %d %s" % [value, stat_text]
-				"==": text += " ayant exactement %d %s" % [value, stat_text]
+				"<=": text += " ayant %s %s ou moins%s" % [display_value, stat_text, x_explanation]
+				"<":  text += " ayant moins de %s %s%s" % [display_value, stat_text, x_explanation]
+				">=": text += " ayant %s %s ou plus%s" % [display_value, stat_text, x_explanation]
+				">":  text += " ayant plus de %s %s%s" % [display_value, stat_text, x_explanation]
+				"==": text += " ayant exactement %s %s%s" % [display_value, stat_text, x_explanation]
 
 		# --- HAS_CAPACITY CONDITION ---
 		if cond.has("has_capacity"):
@@ -810,15 +919,13 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 			var color_text = color_map.get(c, c)
 			text += " de couleur %s" % color_text
 		# --- NAME CONDITION ---
-		# --- NAME CONDITION ---
-		# --- NAME CONDITION ---
 		if cond.has("name"):
 			var names = cond["name"]
 			if typeof(names) == TYPE_ARRAY:
 				text += ": " + ", ".join(names)
 			else:
 				text += ": " + str(names)
-		
+
 		
 	
 	if cap.has("condition_trie"):

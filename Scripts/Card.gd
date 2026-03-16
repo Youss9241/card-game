@@ -66,6 +66,8 @@ var continue_spell = true
 @export var card_manager : Node
 var seconde_carte= 0
 
+var stored_values := []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -660,6 +662,12 @@ func card_preview(filter_type: String = "") -> Array:
 		var amount1 = resolve_amount(cap.get("amount1", 0), cap)
 		var amount2 = resolve_amount(cap.get("amount2", 0), cap)
 
+		stored_values.append({
+			"amount": amount,
+			"amount1": amount1,
+			"amount2": amount2
+		})	
+
 		match cap["type"]:
 			"damage":
 				amount +=  deck.get_bonus_only(carddata,"attack")
@@ -760,9 +768,19 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 			if not check_condition_game(cap["condition_game"]):
 				print("Condition game non respectée pour la capacité ", cap["type"], ", on ne l'active pas")
 				continue  # passe à la prochaine capacité
-		var amount  = resolve_amount(cap.get("amount", 0), cap)
-		var amount1 = resolve_amount(cap.get("amount1", 0), cap)
-		var amount2 = resolve_amount(cap.get("amount2", 0), cap)
+		var amount
+		var amount1
+		var amount2
+
+		if stored_values.size() > 0:
+			var data = stored_values.pop_front()
+			amount  = data.get("amount")
+			amount1 = data.get("amount1")
+			amount2 = data.get("amount2")
+		else:
+			amount  = resolve_amount(cap.get("amount", 0), cap)
+			amount1 = resolve_amount(cap.get("amount1", 0), cap)
+			amount2 = resolve_amount(cap.get("amount2", 0), cap)
 		
 		var duration = cap.get("duration", 0)
 		# -------------------------
@@ -872,6 +890,8 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 						for i in range(count):
 							if damages[i] > 0:
 								var target_c = targets[i]
+								if not is_instance_valid(target_c):
+									continue
 								# Si c'est un Héros, il n'a pas de 'cardname'
 								if target_c.has_method("appliquer_degat") and not ("cardname" in target_c):
 									target_c.appliquer_degat(damages[i])
@@ -879,6 +899,8 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 									appliquer_degat(target_c, damages[i], 1, self, effect_params)
 				else:
 					for c in targets:
+						if not is_instance_valid(c):
+							continue
 						# Si c'est un Héros
 						if c.has_method("appliquer_degat") and not ("cardname" in c):
 							c.appliquer_degat(amount)
@@ -978,12 +1000,19 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 					print(c)
 			"invocation":
 				for c in targets:
+					
 					for i in range(3):
 						if not battle_manager.slot_allie[i].card_in_slot:
 							#battle_manager.tombe_allie.erase(c)
 							var card_copy = c.duplicate(true)
 							var new_card = deck.create_card_instance(card_copy, deck.use_card_id_stat(),0)
+							
 							card_manager.play_card_allie(new_card, battle_manager.slot_allie[i] )
+							if new_card.opponent_slot != null \
+							and is_instance_valid(new_card.opponent_slot) \
+							and new_card.opponent_slot.card_slot_card_is_in != null:
+								new_card.jauge_attack -= 10
+							
 							destroy_card_dict(c)
 						
 							break  # On passe directement au c suivant
@@ -1036,6 +1065,8 @@ func activate_card(filter_type: String = "", ignore_previous_targets: bool = fal
 			previous_targets = targets.duplicate()
 			
 func destroy_card_dict(c):
+	if not c.has("location"):
+		return  # Ignore les cartes sans location
 	var card_owner = c.get("owner_id", -1)
 	var my_id = multiplayer.get_unique_id()
 	
@@ -1198,6 +1229,8 @@ func resolve_amount(value, cap: Dictionary) -> int:
 				x_val = battle_manager.sacrified_hp[0]
 			"boost_allie_Spell":
 				x_val = battle_manager.boost_allie_Spell[0]
+			"level_up":
+				x_val = battle_manager.level_up[0]
 			_:
 				x_val = 0
 		print("la cap est",cap)
@@ -1382,7 +1415,9 @@ func give_xp(amount_xp: int) -> void:
 		if cap["xp_need"] <= 0:
 			cap["level_actuel"] += 1
 			cap["xp_need"] = cap["xp_base"]
-			activate_card("Level-up")  # active uniquement le niveau actuel
+			battle_manager.level_up[0] +=1
+			activate_card("Level-up") 
+			 # active uniquement le niveau actuel
 
 func has_ascension():
 	for cap in capacity_card:

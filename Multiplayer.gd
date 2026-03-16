@@ -136,11 +136,12 @@ func rpc_send_hero(player_id: int, hero_name: String) -> void:
 	var attempts = 0
 	while attempts < max_attempts:
 		await get_tree().process_frame
-		var opponent_hero := get_node_or_null("OpponentField/OpponentHero")
-		if opponent_hero:
-			opponent_hero.change_hero(hero_name)
-			print("✓ OpponentHero mis à jour avec: ", hero_name)
-			return
+		var battle_manager = get_node_or_null("PlayerField/BattleManager")
+		if battle_manager:
+				battle_manager.combat = 1
+				print("✅ Combat démarré !")
+			
+		return
 		attempts += 1
 		print("⏳ Attente OpponentField... tentative ", attempts, "/", max_attempts)
 	

@@ -63,6 +63,9 @@ func _process(delta: float) -> void:
 			elif card_being_dragged.target_team == 0:
 				for slot in enemy_card_slots.get_children() + card_slots.get_children():
 					slot.check_spell(first_cap)
+			elif card_being_dragged.target_team ==-1:
+				for slot in enemy_card_slots.get_children() + card_slots.get_children():
+					slot.possible_spell = 1
 
 
 	 
@@ -528,6 +531,7 @@ func on_left_click_released():
 			finish_drag()
 	
 func QuandSurvoler(card):
+
 	if !estEntrainSurvoler:
 		estEntrainSurvoler = true
 		highlight(card, true)

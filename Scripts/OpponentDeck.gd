@@ -200,7 +200,7 @@ func create_card_instance(card_data: Dictionary,id,Card_going) -> Node:
 		new_card.get_node("Attack").visible = false
 		new_card.get_node("Health").visible = false
 		new_card.get_node("Cost").visible = false
-		new_card.get_node("CardImage").modulate.a = 0.0
+	
 	
 
 	new_card.deck = self
@@ -215,7 +215,11 @@ func create_card_instance(card_data: Dictionary,id,Card_going) -> Node:
 	elif Card_going ==2:
 		$"../OpponentHand".add_card_to_ex_pocket(new_card, CARD_DRAWN_SPEED)
 	elif Card_going == 3:
+		if card_data.has("Hero"):
+			var hero_name = card_data["Hero"]
+			hero.change_hero(hero_name)
 		$"../OpponentHand".add_card_to_ultimate(new_card, CARD_DRAWN_SPEED)
+		
 	new_card.add_to_group("cards")
 	return new_card
 
@@ -624,7 +628,9 @@ func generate_cap_text(cap: Dictionary,carddata) -> String:
 		elif source_key=="sacrified_hp":
 				text += " (X = PV sacrifiés : %d)" % battle_manager.sacrified_hp[1]
 		elif source_key=="boost_allie_Spell":
-				text += " (X = boost Action effect: %d)" % battle_manager.boost_allie_Spell[0]
+				text += " (X = boost Action effect: %d)" % battle_manager.boost_ennemie_Spell[0]
+		elif source_key=="level_up":
+				text += " (X = Level-up effectués: %d)" % battle_manager.level_up[1]
 	# MOT_LIEN
 
 	# -------------------------

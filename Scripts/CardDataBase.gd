@@ -228,11 +228,13 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 	"health": 7,            #VALIDER
 	"type": "Unit",
 	"color": "Black",
-	"cost": 10,
+	"cost": 8,
 	"rarety": "Epic",
 	"tribe" : ["Humain"],
-	#"capacities": [  { "type": "send_to_ex_pocket","target":1,"target_zone":2,"ignore_target_text": true,"condition":{"color":"Black","stat":"cost","operator":"<=","value":6}}]
-	"capacities" : [{"type":"boost_stats","amount1":2,"amount2":2,"target":1,"target_zone":2,"condition":{"color":"Black","stat":"cost","operator":"<=","value":6,"type": "unit"}}, { "type": "send_to_ex_pocket","target":1,"target_zone":2,"same_target_cast": true}]
+	"capacities": [{"type":"Mort","effects":[
+	{"type":"boost_stats","amount1":2,"amount2":2,"target":1,"target_zone":2,"condition":{"color":"Black","stat":"cost","operator":"<=","value":6,"type":"unit"}},
+	{"type":"send_to_ex_pocket","target":1,"target_zone":2,"same_target_cast":true}
+	]}]
 },
 "Coupe-griffes": {
 		"type": "Spell",
@@ -240,7 +242,7 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 		"cost": 3,             #VALIDER a MOITIER
 		"target_team": 2,
 		"rarety" : "Rare",
-		"capacities": [{"type": "boost_damage_temporaire", "amount":-3,"target":0,"target_team": 0,"duration":1}]
+		"capacities": [{"type": "boost_damage", "amount":-3,"target":0,"target_team": 2,"duration":1}]
 	},
 "Intimidation Démoniaque":{
 		"type": "Spell",
@@ -339,7 +341,7 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 		"color": "Red",
 		"cost": 1,             #VALIDER
 		"target_team": 1,
-		"rarety" : "common",
+		"rarety" : "Legendary",
 		"capacities": [{"type": "boost_damage", "amount":"X","target":0,"target_team": 1,"source":"allied_actions"}]
 	
 },
@@ -449,13 +451,14 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 	"type": "Spell",
 		"color": "Red",
 		"cost": 5,             #VALIDERf
-		"target_team": 1,
+		"target_team": -1,
 		"rarety" : "Epic",
 		"capacities": [
 	{
 		"type": "invocation",
 		"target": 2,
 		"SourceCard": 1,
+		"ignore_target_text": true,
 		"condition": {
 			"type": "unit",
 			"stat": "cost",
@@ -510,7 +513,7 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 
 	"type": "Spell",            #VALIDER
 	"color": "Black",
-	"target_team":1,
+	"target_team":-1,
 	"cost": 6,
 	"rarety": "Legendary",
 	"capacities":  [ {"type": "invocation","target":3,"SourceCard":1,"ignore_target_text":true,"condition":{"type":"unit","tribe":"Esprit","stat":"cost","operator":"<=","value":4}}]
@@ -549,6 +552,42 @@ const CARDS = {#"shield"T, "agility"T,"slow"T,"rush"T,"combo"T,"flight"T,",
 	"effects":[{"type":"boost_damage","amount":1,"target":-2}]}]
 	
 },
+"frénésie":{
+	"type": "Spell",
+		"color": "Red",
+		"cost": 2,             #VALIDER
+		"target_team": 2,
+		"rarety" : "Epic",
+		"capacities": [{"type": "damage", "amount":"X","target":0,"target_team": 2,"source":"level_up"}]
+},
+"Axl":{
+	"attack": 2,
+		"health": 4,
+		"type": "Unit",    #VALIDER
+		"color": "Red",
+		"cost": 3,
+		"tribe" : ["Machine"],
+		"rarety" : "Commun",
+		"capacities":[{"type":"damage","amount":1,"target":-1},{
+		"type":"Level-up","xp_need":3,"xp_base":3,"level_actuel":1,
+		"effects":{
+			2:[{"type":"boost_health","amount":3,"target":-2}],
+			3:[{"target":-2,"type":"dummy"}, 
+				{"type":"attaque","action":"add","same_target_cast":true,"effects":[{"type":"damage","amount":"X","target":-1,"source":"attack"}]}]
+			
+		}
+	}]
+},
+"test": {
+		"attack": 3,
+		"health": 6,
+		"type": "Unit",    #VALIDER
+		"color": "Red",
+		"cost": 3,
+		"rarety" : "Epic",
+		
+		"capacities": [{"type": "Exploration","amount":2 ,"target":-1}]
+	},
 
 
 

@@ -94,9 +94,14 @@ func animate_card_to_position(card,new_position,speed):
 	tween.tween_property(card,"position", new_position,speed)
 
 func remove_card_from_hand(card):
+	var was_in_normal_hand = card in player_hand
 	if card in player_hand:
+		#var deck = get_node_or_null("../Deck")
+		#if deck and deck.player_deck.size() > 0:
+			#deck.deck_clicked()
 		player_hand.erase(card)
 		update_hand_positions(DEFAULT_CARD_MOVE_SPEED)
+		
 	elif card in ex_pocket:
 		ex_pocket.erase(card)
 		update_ex_pocket_positions(DEFAULT_CARD_MOVE_SPEED)

@@ -18,6 +18,8 @@ func _process(delta: float) -> void:
 
 func check_spell(capacity_card: Dictionary) -> void:
 	# 0 → pas concerné
+	
+	
 	if card_slot_card_is_in == null or card_slot_card_is_in.has_capacity("Voile"):
 		possible_spell = 0
 		return

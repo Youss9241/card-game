@@ -1,31 +1,31 @@
 extends ProgressBar
 
-@export var mp_max := 100
-@export var fill_speed := 0.1  # MP par seconde
+@export var mp_max := 10
+@export var fill_speed := 0.25# MP par seconde
+@export var smooth_speed := 5.0  # Vitesse de l'animation visuelle
 
-var mp := 100.0  # valeur réelle
-var display_mp := 0.0  # valeur affichée
+var mp := 5.0  # valeur réelle
+var display_mp := 0.0  # valeur affichée (lissée)
 
 func _ready():
 	min_value = 0
 	max_value = mp_max
-	value = display_mp
+	value = 0
 
 func _process(delta):
-	# incrémente la valeur réelle
+	# Incrémente la valeur réelle
 	if mp < mp_max:
 		mp += fill_speed * delta
 		mp = clamp(mp, 0, mp_max)
 	
-	# interpole la valeur affichée pour lisser
-	
-	value = mp
+	# ✅ INTERPOLATION FLUIDE (lerp)
+	display_mp = lerp(display_mp, mp, smooth_speed * delta)
+	value = display_mp
 
 func remove_cost(amount):
-	print(value)
-	value -=amount
-	print(value)
-	return value
-	
-	
-	
+	print("MP avant : ", mp)
+	mp -= amount 
+	mp = clamp(mp, 0, mp_max)
+	print("MP après : ", mp)
+	# Pas besoin de toucher display_mp, le lerp s'en occupe
+	return mp
